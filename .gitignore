@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.local
+.env.*.local
+.next/
+.medusa/
+.turbo/
+dist/
+build/
+*.log
+.DS_Store
+.neon

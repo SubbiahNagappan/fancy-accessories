@@ -1,0 +1,17 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# Dependencies allowed to run install scripts (pnpm blocks them by default).
+# pnpm 11+
+allowBuilds:
+  sharp: true
+  "@medusajs/telemetry": true
+  "@swc/core": true
+  esbuild: true
+  msgpackr-extract: true
+  protobufjs: true
+
+# Required by Medusa (from the Medusa DTC starter's root config).
+overrides:
+  tsconfig-paths: ^4.2.0
