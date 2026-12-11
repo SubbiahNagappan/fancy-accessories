@@ -4,7 +4,11 @@
   "packageManager": "pnpm@12.28.0",
   "scripts": {
     "dev": "turbo run dev",
+    "dev:backend": "turbo run dev --filter=backend",
+    "dev:storefront": "turbo run dev --filter=medusa-next",
     "build": "turbo run build",
+    "build:backend": "turbo run build --filter=backend",
+    "build:storefront": "turbo run build --filter=medusa-next",
     "lint": "turbo run lint",
     "test": "turbo run test"
   },

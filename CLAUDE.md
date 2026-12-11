@@ -10,7 +10,7 @@ A Turborepo + pnpm monorepo (`pnpm-workspace.yaml` covers `apps/*` and `packages
 - `apps/storefront` (package `medusa-next`) — Next.js 15 (App Router, React 19) storefront from the Medusa v2 Next.js starter, talks to the backend over its Store API.
 - `packages/` — empty, reserved for shared packages.
 
-pnpm is the package manager. `apps/storefront` still carries leftover Yarn files from its starter (`yarn.lock`, `.yarnrc.yml`, `.yarn/`, `"packageManager": "yarn@4.12.0"`); they are unused under the pnpm workspace — check with the user before deleting them.
+pnpm is the package manager. Don't add another lockfile (e.g. `yarn.lock`) inside an app: Turbopack treats the nearest lockfile as its project root, and then cannot resolve `next` from the root `node_modules/.pnpm` ("Next.js package not found").
 
 pnpm blocks dependency install scripts by default: if an install fails with `ERR_PNPM_IGNORED_BUILDS`, add the package to `allowBuilds` in `pnpm-workspace.yaml` (after confirming it is expected to build).
 
@@ -26,8 +26,9 @@ From the repo root (run through Turbo across all apps):
 pnpm dev      # turbo run dev (backend :9000 + storefront :8000)
 pnpm build    # turbo run build
 pnpm lint     # turbo run lint
-pnpm turbo run dev --filter=backend       # one app only (filter by package name)
-pnpm turbo run dev --filter=medusa-next
+pnpm dev:backend      # one app only (turbo --filter=backend)
+pnpm dev:storefront   # turbo --filter=medusa-next
+pnpm build:backend / pnpm build:storefront
 ```
 
 Inside `apps/backend` (Medusa CLI):
